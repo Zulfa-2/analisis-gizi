@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeuroHealth — Analisis Gizi Balita</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@400;500;600&family=Space+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:      #0d0d0d;
+  --bg2:     #141414;
+  --bg3:     #1a1a1a;
+  --border:  #242424;
+  --muted:   #555;
+  --sub:     #888;
+  --text:    #e8e4dc;
+  --accent:  #c8f03c;
+  --emerald: #10b981;
+  --amber:   #fbbf24;
+  --red:     #f87171;
+  --blue:    #60a5fa;
+  --radius:  16px;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  background: var(--bg); color: var(--text);
+  min-height: 100vh; overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* NAV */
+.nav {
+  position: sticky; top: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 40px;
+  background: rgba(13,13,13,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 16px; letter-spacing: 1px; text-transform: uppercase; color: var(--text); text-decoration: none; }
+.nav-logo span { color: var(--accent); }
+.back-btn { display: inline-flex; align-items: center; gap: 7px; font-family: 'Space Mono', monospace; font-size: 11px; color: var(--sub); text-decoration: none; border: 1px solid var(--border); padding: 7px 14px; border-radius: 100px; letter-spacing: 0.5px; transition: all 0.2s; }
+.back-btn:hover { border-color: #444; color: var(--text); }
+
+/* PAGE HEADER */
+.page-header {
+  padding: 56px 40px 48px;
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: end;
+  max-width: 1200px; margin: 0 auto;
+}
+.ph-left {}
+.ph-eyebrow { font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
+.ph-title { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(2.4rem, 5vw, 4rem); letter-spacing: -1.5px; line-height: 1.05; color: var(--text); }
+.ph-right {}
+.ph-desc { font-size: 14px; color: var(--sub); line-height: 1.8; margin-bottom: 20px; }
+.status-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.spill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 100px; font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 1px; text-transform: uppercase; border: 1px solid var(--border); }
+.sdot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; }
+.sp-n { color: var(--emerald); border-color: rgba(16,185,129,0.2); background: rgba(16,185,129,0.05); } .sp-n .sdot { background: var(--emerald); }
+.sp-p { color: var(--amber);   border-color: rgba(251,191,36,0.2);  background: rgba(251,191,36,0.04); }  .sp-p .sdot { background: var(--amber); }
+.sp-s { color: var(--red);     border-color: rgba(248,113,113,0.2); background: rgba(248,113,113,0.04); } .sp-s .sdot { background: var(--red); }
+.sp-t { color: var(--blue);    border-color: rgba(96,165,250,0.2);  background: rgba(96,165,250,0.04); }  .sp-t .sdot { background: var(--blue); }
+
+/* MAIN LAYOUT */
+.main {
+  max-width: 1200px; margin: 0 auto;
+  padding: 48px 40px 100px;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+/* LEFT SIDEBAR */
+.sidebar { position: sticky; top: 80px; display: flex; flex-direction: column; gap: 24px; }
+
+.sidebar-card {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px;
+}
+.sc-label { font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+
+.leg-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg3); margin-bottom: 8px; transition: border-color 0.2s; }
+.leg-item:last-child { margin-bottom: 0; }
+.leg-item:hover { border-color: #333; }
+.leg-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.leg-name { font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700; flex: 1; }
+.leg-note { font-size: 10px; font-family: 'Space Mono', monospace; color: var(--muted); }
+.li-n .leg-dot { background: var(--emerald); } .li-n .leg-name { color: var(--emerald); }
+.li-p .leg-dot { background: var(--amber); }   .li-p .leg-name { color: var(--amber); }
+.li-s .leg-dot { background: var(--red); }     .li-s .leg-name { color: var(--red); }
+.li-t .leg-dot { background: var(--blue); }    .li-t .leg-name { color: var(--blue); }
+
+.who-card { background: var(--bg2); border: 1px solid rgba(200,240,60,0.12); border-radius: var(--radius); padding: 18px 20px; }
+.who-tag { font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+.who-text { font-size: 11px; color: var(--sub); line-height: 1.8; font-family: 'Space Mono', monospace; }
+
+/* FORM AREA */
+.form-area {}
+.form-stack { display: flex; flex-direction: column; gap: 4px; }
+
+/* Input card */
+.ic {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: var(--radius); overflow: hidden;
+  transition: border-color 0.2s;
+  opacity: 0; transform: translateY(16px);
+  animation: cardIn 0.5s ease both;
+}
+.ic:nth-child(1) { animation-delay: 0.1s; }
+.ic:nth-child(2) { animation-delay: 0.18s; }
+.ic:nth-child(3) { animation-delay: 0.26s; }
+@keyframes cardIn { to { opacity: 1; transform: translateY(0); } }
+.ic:focus-within { border-color: rgba(200,240,60,0.35); }
+
+.ic-head { display: flex; align-items: center; gap: 12px; padding: 18px 20px 0; }
+.ic-num { width: 24px; height: 24px; border-radius: 7px; flex-shrink: 0; background: rgba(200,240,60,0.08); border: 1px solid rgba(200,240,60,0.15); display: flex; align-items: center; justify-content: center; font-family: 'Space Mono', monospace; font-size: 10px; color: var(--accent); }
+.ic-label-wrap {}
+.ic-cat { font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
+.ic-label { font-size: 14px; font-weight: 600; color: var(--text); }
+.ic-body { padding: 16px 20px 20px; }
+
+/* Stepper */
+.stepper { display: inline-flex; align-items: center; background: var(--bg3); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; transition: border-color 0.2s, box-shadow 0.2s; }
+.stepper:focus-within { border-color: rgba(200,240,60,0.35); box-shadow: 0 0 0 3px rgba(200,240,60,0.06); }
+.step-btn { width: 44px; height: 48px; background: transparent; border: none; cursor: pointer; color: var(--sub); font-size: 20px; display: flex; align-items: center; justify-content: center; transition: all 0.15s; font-family: 'Syne', sans-serif; }
+.step-btn:hover { background: rgba(200,240,60,0.08); color: var(--accent); }
+.step-btn:active { transform: scale(0.9); }
+.step-div { width: 1px; height: 24px; background: var(--border); }
+.step-field { width: 80px; height: 48px; background: transparent; border: none; text-align: center; font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; color: var(--text); outline: none; -moz-appearance: textfield; }
+.step-field::-webkit-outer-spin-button, .step-field::-webkit-inner-spin-button { -webkit-appearance: none; }
+.step-unit { font-family: 'Space Mono', monospace; font-size: 11px; color: var(--muted); padding: 0 16px 0 4px; }
+.step-hint { font-size: 11px; font-family: 'Space Mono', monospace; color: var(--muted); margin-top: 8px; }
+
+/* Gender */
+.gender-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.gcrd { position: relative; }
+.gcrd input { position: absolute; opacity: 0; width: 0; height: 0; }
+.gcrd-inner { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 12px; border: 1.5px solid var(--border); background: var(--bg3); cursor: pointer; transition: all 0.2s; user-select: none; }
+.gcrd-inner:hover { border-color: rgba(200,240,60,0.25); background: rgba(200,240,60,0.04); }
+.gcrd input:checked + .gcrd-inner { border-color: rgba(200,240,60,0.5); background: rgba(200,240,60,0.08); box-shadow: 0 0 0 1px rgba(200,240,60,0.1); }
+.gcrd-emoji { font-size: 22px; }
+.gcrd-lbl { font-size: 13px; font-weight: 600; color: var(--sub); transition: color 0.2s; }
+.gcrd input:checked + .gcrd-inner .gcrd-lbl { color: var(--accent); }
+
+/* Submit */
+.submit-wrap { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; gap: 12px; margin-top: 4px; }
+.btn-submit { width: 100%; height: 52px; border: none; border-radius: 12px; cursor: pointer; background: linear-gradient(135deg, #1a4d00, var(--accent)); font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 800; color: #0d0d0d; display: flex; align-items: center; justify-content: center; gap: 10px; transition: transform 0.2s, box-shadow 0.2s; position: relative; overflow: hidden; }
+.btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(200,240,60,0.2); }
+.btn-submit:active { transform: scale(0.98); }
+.btn-submit:disabled { opacity: 0.6; transform: none; cursor: not-allowed; }
+.submit-note { font-size: 10px; font-family: 'Space Mono', monospace; color: var(--muted); text-align: center; letter-spacing: 0.5px; }
+
+/* ── HASIL ── */
+.hasil-section {
+  border-top: 1px solid var(--border);
+  padding: 64px 40px 80px;
+  max-width: 1200px; margin: 0 auto;
+}
+
+/* Status header */
+.status-header {
+  display: flex; align-items: flex-start; gap: 24px;
+  padding: 32px 32px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  margin-bottom: 24px;
+  position: relative; overflow: hidden;
+}
+.status-header::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; border-radius: 4px 0 0 4px; }
+.sh-normal  { background: rgba(16,185,129,0.05);  border-color: rgba(16,185,129,0.15);  } .sh-normal::before  { background: var(--emerald); }
+.sh-pendek  { background: rgba(251,191,36,0.05);  border-color: rgba(251,191,36,0.15);  } .sh-pendek::before  { background: var(--amber); }
+.sh-sangat  { background: rgba(248,113,113,0.05); border-color: rgba(248,113,113,0.15); } .sh-sangat::before  { background: var(--red); }
+.sh-tinggi  { background: rgba(96,165,250,0.05);  border-color: rgba(96,165,250,0.15);  } .sh-tinggi::before  { background: var(--blue); }
+
+.sh-icon { font-size: 48px; flex-shrink: 0; line-height: 1; }
+.sh-body { flex: 1; }
+.sh-badge { font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+.sh-normal .sh-badge  { color: var(--emerald); }
+.sh-pendek .sh-badge  { color: var(--amber); }
+.sh-sangat .sh-badge  { color: var(--red); }
+.sh-tinggi .sh-badge  { color: var(--blue); }
+.sh-title { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -1px; line-height: 1.05; margin-bottom: 10px; }
+.sh-normal .sh-title  { color: var(--emerald); }
+.sh-pendek .sh-title  { color: var(--amber); }
+.sh-sangat .sh-title  { color: var(--red); }
+.sh-tinggi .sh-title  { color: var(--blue); }
+.sh-detail { font-size: 14px; color: var(--sub); line-height: 1.8; max-width: 600px; }
+
+/* Saran */
+.saran-block { margin-bottom: 20px; }
+.block-label { font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; display: flex; align-items: center; gap: 12px; }
+.block-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.saran-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.saran-item { display: flex; align-items: flex-start; gap: 10px; padding: 14px 16px; border-radius: 12px; background: var(--bg2); border: 1px solid var(--border); font-size: 13px; color: var(--sub); line-height: 1.7; transition: border-color 0.2s; }
+.saran-item:hover { border-color: #333; }
+.saran-num { flex-shrink: 0; width: 20px; height: 20px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'Space Mono', monospace; font-size: 9px; margin-top: 2px; }
+.sh-normal .saran-num  { background: rgba(16,185,129,0.1);  color: var(--emerald); }
+.sh-pendek .saran-num  { background: rgba(251,191,36,0.1);  color: var(--amber); }
+.sh-sangat .saran-num  { background: rgba(248,113,113,0.1); color: var(--red); }
+.sh-tinggi .saran-num  { background: rgba(96,165,250,0.1);  color: var(--blue); }
+
+/* Next step */
+.next-card { display: flex; align-items: flex-start; gap: 16px; padding: 20px 24px; border-radius: 14px; border: 1px solid rgba(200,240,60,0.12); background: rgba(200,240,60,0.03); margin-bottom: 16px; }
+.next-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+.next-tag { font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+.next-text { font-size: 13px; color: var(--sub); line-height: 1.8; }
+.recheck-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 14px; border-radius: 12px; border: 1px solid var(--border); color: var(--muted); font-size: 11px; font-family: 'Space Mono', monospace; letter-spacing: 0.5px; text-decoration: none; cursor: pointer; background: transparent; transition: all 0.2s; }
+.recheck-btn:hover { border-color: #444; color: var(--text); background: var(--bg2); }
+
+/* FOOTER */
+footer { border-top: 1px solid var(--border); padding: 24px 40px; display: flex; align-items: center; justify-content: space-between; }
+.foot-l { font-family: 'Space Mono', monospace; font-size: 11px; color: var(--muted); }
+.foot-r { display: flex; gap: 20px; }
+.foot-r a { font-family: 'Space Mono', monospace; font-size: 11px; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+.foot-r a:hover { color: var(--text); }
+
+/* MOBILE */
+@media (max-width: 860px) {
+  .nav, footer { padding: 16px 20px; }
+  .page-header { grid-template-columns: 1fr; padding: 40px 20px 36px; gap: 24px; }
+  .main { grid-template-columns: 1fr; padding: 36px 20px 60px; }
+  .sidebar { position: static; }
+  .hasil-section { padding: 48px 20px 60px; }
+  .saran-grid { grid-template-columns: 1fr; }
+  footer { flex-direction: column; gap: 10px; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a href="/" class="nav-logo">Neuro<span>H</span></a>
+  <a href="/" class="back-btn">← Kembali</a>
+</header>
+
+<!-- PAGE HEADER -->
+<div style="border-bottom: 1px solid var(--border);">
+  <div class="page-header">
+    <div class="ph-left">
+      <div class="ph-eyebrow">01 · Analisis Gizi</div>
+      <h1 class="ph-title">Status Gizi<br>Balita</h1>
+    </div>
+    <div class="ph-right">
+      <p class="ph-desc">Masukkan data balita untuk mendeteksi risiko stunting. Berbasis standar pertumbuhan WHO & Kemenkes RI.</p>
+      <div class="status-pills">
+        <span class="spill sp-n"><span class="sdot"></span>Normal</span>
+        <span class="spill sp-p"><span class="sdot"></span>Pendek</span>
+        <span class="spill sp-s"><span class="sdot"></span>Sangat Pendek</span>
+        <span class="spill sp-t"><span class="sdot"></span>Tinggi</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="who-card">
+      <div class="who-tag">WHO · Kemenkes RI</div>
+      <p class="who-text">Standar pertumbuhan anak 0–36 bulan. Deteksi dini di 1.000 HPK sangat menentukan masa depan si Kecil.</p>
+    </div>
+
+    <div class="sidebar-card">
+      <div class="sc-label">Kategori Status</div>
+      <div class="leg-item li-n"><span class="leg-dot"></span><span class="leg-name">Normal</span><span class="leg-note">Tumbuh baik</span></div>
+      <div class="leg-item li-p"><span class="leg-dot"></span><span class="leg-name">Pendek</span><span class="leg-note">Perhatian</span></div>
+      <div class="leg-item li-s"><span class="leg-dot"></span><span class="leg-name">Sangat Pendek</span><span class="leg-note">Segera</span></div>
+      <div class="leg-item li-t"><span class="leg-dot"></span><span class="leg-name">Tinggi</span><span class="leg-note">Di atas rata</span></div>
+    </div>
+  </div>
+
+  <!-- FORM -->
+  <div>
+    <form action="/predict" method="POST" id="gizi-form">
+      <div class="form-stack">
+
+        <div class="ic">
+          <div class="ic-head">
+            <div class="ic-num">01</div>
+            <div class="ic-label-wrap">
+              <div class="ic-cat">Usia Balita</div>
+              <div class="ic-label">Berapa umur si Kecil?</div>
+            </div>
+          </div>
+          <div class="ic-body">
+            <div class="stepper">
+              <button type="button" class="step-btn" onclick="step('umur',-1,0,36)">−</button>
+              <div class="step-div"></div>
+              <input type="number" class="step-field" name="umur" id="umur" min="0" max="36" value="0" required>
+              <div class="step-div"></div>
+              <span class="step-unit">bulan</span>
+              <button type="button" class="step-btn" onclick="step('umur',1,0,36)">+</button>
+            </div>
+            <div class="step-hint">Rentang: 0 – 36 bulan</div>
+          </div>
+        </div>
+
+        <div class="ic">
+          <div class="ic-head">
+            <div class="ic-num">02</div>
+            <div class="ic-label-wrap">
+              <div class="ic-cat">Jenis Kelamin</div>
+              <div class="ic-label">Jenis kelamin si Kecil?</div>
+            </div>
+          </div>
+          <div class="ic-body">
+            <div class="gender-grid">
+              <label class="gcrd">
+                <input type="radio" name="jenis_kelamin" value="laki-laki" checked>
+                <div class="gcrd-inner"><span class="gcrd-emoji">🧒</span><span class="gcrd-lbl">Laki-laki</span></div>
+              </label>
+              <label class="gcrd">
+                <input type="radio" name="jenis_kelamin" value="perempuan">
+                <div class="gcrd-inner"><span class="gcrd-emoji">👧</span><span class="gcrd-lbl">Perempuan</span></div>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="ic">
+          <div class="ic-head">
+            <div class="ic-num">03</div>
+            <div class="ic-label-wrap">
+              <div class="ic-cat">Tinggi Badan</div>
+              <div class="ic-label">Berapa tinggi badan si Kecil?</div>
+            </div>
+          </div>
+          <div class="ic-body">
+            <div class="stepper">
+              <button type="button" class="step-btn" onclick="step('tinggi',-1,45,92)">−</button>
+              <div class="step-div"></div>
+              <input type="number" class="step-field" name="tinggi" id="tinggi" min="45" max="92" value="60" required>
+              <div class="step-div"></div>
+              <span class="step-unit">cm</span>
+              <button type="button" class="step-btn" onclick="step('tinggi',1,45,92)">+</button>
+            </div>
+            <div class="step-hint">Rentang: 45 – 92 cm</div>
+          </div>
+        </div>
+
+        <div class="submit-wrap">
+          <button type="submit" class="btn-submit" id="btn-sub">
+            <span id="btn-ico">🔍</span>
+            <span id="btn-txt">Cek Status Gizi</span>
+          </button>
+          <div class="submit-note">Standar WHO / Kemenkes RI · Tidak menyimpan data</div>
+        </div>
+
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- HASIL -->
+{% if prediction_text %}
+{% if 'Sangat Pendek' in prediction_text %}{% set sc='sh-sangat' %}{% set ico='🚨' %}{% set badge='PERLU PENANGANAN SEGERA' %}{% set title='Sangat Pendek' %}
+{% elif 'Pendek' in prediction_text %}{% set sc='sh-pendek' %}{% set ico='⚠️' %}{% set badge='PERLU PERHATIAN' %}{% set title='Pendek' %}
+{% elif 'Normal' in prediction_text %}{% set sc='sh-normal' %}{% set ico='✅' %}{% set badge='TUMBUH BAIK' %}{% set title='Normal' %}
+{% elif 'Tinggi' in prediction_text %}{% set sc='sh-tinggi' %}{% set ico='📈' %}{% set badge='DI ATAS RATA-RATA' %}{% set title='Tinggi' %}
+{% else %}{% set sc='' %}{% set ico='ℹ️' %}{% set badge='HASIL' %}{% set title='—' %}
+{% endif %}
+
+<div class="hasil-section {{ sc }}" id="hasil-section">
+
+  <div class="status-header {{ sc }}">
+    <div class="sh-icon">{{ ico }}</div>
+    <div class="sh-body">
+      <div class="sh-badge">{{ badge }}</div>
+      <div class="sh-title">{{ title }}</div>
+      <p class="sh-detail">{{ detail_text }}</p>
+    </div>
+  </div>
+
+  {% if saran_list %}
+  <div class="saran-block">
+    <div class="block-label">Rekomendasi & Saran</div>
+    <div class="saran-grid">
+      {% for s in saran_list %}
+      <div class="saran-item">
+        <span class="saran-num">{{ '%02d'|format(loop.index) }}</span>
+        {{ s }}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  {% if cek_text %}
+  <div class="next-card">
+    <span class="next-icon">🏥</span>
+    <div>
+      <div class="next-tag">Langkah Selanjutnya</div>
+      <p class="next-text">{{ cek_text }}</p>
+    </div>
+  </div>
+  {% endif %}
+
+  <a href="/gizi" class="recheck-btn">↺ &nbsp;Cek Ulang</a>
+</div>
+{% endif %}
+
+<footer>
+  <span class="foot-l">© 2024 NeuroHealth · Standar WHO / Kemenkes RI</span>
+  <div class="foot-r">
+    <a href="/">Home</a>
+    <a href="/personality">Tes Kepribadian</a>
+  </div>
+</footer>
+
+<script>
+function step(id, dir, min, max) {
+  const el = document.getElementById(id);
+  const v = Math.min(max, Math.max(min, parseInt(el.value || min) + dir));
+  el.value = v;
+}
+document.getElementById('gizi-form').addEventListener('submit', function(e) {
+  const umur = parseInt(document.getElementById('umur').value);
+  const tinggi = parseFloat(document.getElementById('tinggi').value);
+  const old = document.getElementById('form-err'); if (old) old.remove();
+  let msg = '';
+  if (isNaN(umur) || umur < 0 || umur > 36) msg = 'Umur harus antara 0–36 bulan.';
+  else if (isNaN(tinggi) || tinggi < 45 || tinggi > 92) msg = 'Tinggi badan harus antara 45–92 cm.';
+  if (msg) {
+    e.preventDefault();
+    const d = document.createElement('div');
+    d.id = 'form-err';
+    d.style.cssText = 'padding:14px 16px;border-radius:12px;background:rgba(248,113,113,0.08);border:1px solid rgba(248,113,113,0.2);color:#f87171;font-size:12px;font-family:Space Mono,monospace;margin-top:4px;';
+    d.textContent = '⚠ ' + msg;
+    document.querySelector('.submit-wrap').before(d);
+    return;
+  }
+  const b = document.getElementById('btn-sub');
+  b.disabled = true;
+  document.getElementById('btn-ico').textContent = '⏳';
+  document.getElementById('btn-txt').textContent = 'Menganalisis...';
+});
+const h = document.getElementById('hasil-section');
+if (h) setTimeout(() => h.scrollIntoView({ behavior: 'smooth', block: 'start' }), 300);
+</script>
+</body>
+</html>

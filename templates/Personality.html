@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeuroHealth — Tes Kepribadian</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@400;500;600&family=Space+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:     #0d0d0d;
+  --bg2:    #141414;
+  --bg3:    #1a1a1a;
+  --border: #242424;
+  --muted:  #555;
+  --sub:    #888;
+  --text:   #e8e4dc;
+  --accent: #c8f03c;
+  --violet: #a78bfa;
+  --emerald:#10b981;
+  --radius: 16px;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: 'Space Grotesk', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+
+/* NAV */
+.nav { position: sticky; top: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 18px 40px; background: rgba(13,13,13,0.92); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); }
+.nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 16px; letter-spacing: 1px; text-transform: uppercase; color: var(--text); text-decoration: none; }
+.nav-logo span { color: var(--accent); }
+.back-btn { display: inline-flex; align-items: center; gap: 7px; font-family: 'Space Mono', monospace; font-size: 11px; color: var(--sub); text-decoration: none; border: 1px solid var(--border); padding: 7px 14px; border-radius: 100px; letter-spacing: 0.5px; transition: all 0.2s; }
+.back-btn:hover { border-color: #444; color: var(--text); }
+
+/* PAGE HEADER */
+.page-header { padding: 56px 40px 48px; border-bottom: 1px solid var(--border); display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: end; max-width: 1200px; margin: 0 auto; }
+.ph-eyebrow { font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--violet); margin-bottom: 16px; }
+.ph-title { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(2.4rem, 5vw, 4rem); letter-spacing: -1.5px; line-height: 1.05; }
+.ph-desc { font-size: 14px; color: var(--sub); line-height: 1.8; margin-bottom: 20px; }
+.type-pills { display: flex; gap: 8px; }
+.tpill { display: inline-flex; align-items: center; gap: 7px; padding: 6px 14px; border-radius: 100px; font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; border: 1px solid var(--border); transition: all 0.2s; }
+.tpill-dot { width: 6px; height: 6px; border-radius: 50%; }
+.tp-i { color: var(--violet); border-color: rgba(167,139,250,0.2); background: rgba(167,139,250,0.06); } .tp-i .tpill-dot { background: var(--violet); }
+.tp-e { color: var(--accent);  border-color: rgba(200,240,60,0.2);  background: rgba(200,240,60,0.05);  } .tp-e .tpill-dot { background: var(--accent); }
+
+/* MAIN */
+.main { max-width: 1200px; margin: 0 auto; padding: 48px 40px 100px; display: grid; grid-template-columns: 260px 1fr; gap: 60px; align-items: start; }
+
+/* SIDEBAR */
+.sidebar { position: sticky; top: 80px; display: flex; flex-direction: column; gap: 20px; }
+
+/* Progress ring */
+.prog-wrap { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 20px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.prog-ring { position: relative; width: 96px; height: 96px; }
+.prog-ring svg { transform: rotate(-90deg); }
+.pr-bg { fill: none; stroke: var(--bg3); stroke-width: 4; }
+.pr-arc { fill: none; stroke: url(#pg); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 276; stroke-dashoffset: 276; transition: stroke-dashoffset 0.5s cubic-bezier(0.16,1,0.3,1); }
+.pr-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; }
+.pr-num { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; color: var(--text); line-height: 1; }
+.pr-of  { font-family: 'Space Mono', monospace; font-size: 9px; color: var(--muted); }
+.prog-label { font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+
+/* Type cards in sidebar */
+.sidebar-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; }
+.sc-label { font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+.type-card { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg3); margin-bottom: 8px; transition: border-color 0.2s; }
+.type-card:last-child { margin-bottom: 0; }
+.type-card:hover { border-color: #333; }
+.tc-icon { font-size: 20px; flex-shrink: 0; }
+.tc-name { font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700; margin-bottom: 3px; }
+.tc-note { font-size: 11px; color: var(--muted); line-height: 1.5; }
+.tc-intro .tc-name { color: var(--violet); }
+.tc-extro .tc-name { color: var(--accent); }
+
+.honest-card { background: var(--bg2); border: 1px solid rgba(200,240,60,0.1); border-radius: var(--radius); padding: 16px 18px; }
+.hc-tag { font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin-bottom: 7px; }
+.hc-text { font-size: 11px; color: var(--sub); line-height: 1.8; font-family: 'Space Mono', monospace; }
+
+/* FORM */
+.form-stack { display: flex; flex-direction: column; gap: 4px; }
+
+.qc { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: border-color 0.2s; opacity: 0; transform: translateY(14px); animation: cardIn 0.5s ease both; }
+.qc:nth-child(1){animation-delay:0.08s} .qc:nth-child(2){animation-delay:0.14s} .qc:nth-child(3){animation-delay:0.20s} .qc:nth-child(4){animation-delay:0.26s} .qc:nth-child(5){animation-delay:0.32s} .qc:nth-child(6){animation-delay:0.38s} .qc:nth-child(7){animation-delay:0.44s}
+@keyframes cardIn { to { opacity: 1; transform: translateY(0); } }
+.qc:focus-within { border-color: rgba(167,139,250,0.35); }
+
+.qc-head { display: flex; align-items: center; gap: 12px; padding: 18px 20px 0; }
+.qc-num { width: 24px; height: 24px; border-radius: 7px; flex-shrink: 0; background: rgba(167,139,250,0.08); border: 1px solid rgba(167,139,250,0.15); display: flex; align-items: center; justify-content: center; font-family: 'Space Mono', monospace; font-size: 10px; color: var(--violet); }
+.qc-meta {}
+.qc-cat { font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
+.qc-label { font-size: 14px; font-weight: 600; color: var(--text); }
+.qc-body { padding: 14px 20px 20px; }
+
+/* Slider */
+.sl-row { display: flex; align-items: center; gap: 14px; }
+.sl-val { min-width: 44px; height: 36px; border-radius: 8px; flex-shrink: 0; background: rgba(167,139,250,0.1); border: 1px solid rgba(167,139,250,0.2); display: flex; align-items: center; justify-content: center; font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 800; color: var(--violet); transition: transform 0.15s; }
+.sl-val.pop { transform: scale(1.15); }
+input[type=range] { -webkit-appearance: none; appearance: none; flex: 1; height: 3px; background: var(--bg3); border-radius: 3px; cursor: pointer; outline: none; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: linear-gradient(135deg, var(--violet), var(--accent)); cursor: pointer; border: 2px solid var(--bg); box-shadow: 0 0 6px rgba(167,139,250,0.4); transition: transform 0.15s; }
+input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.25); }
+.sl-labels { display: flex; justify-content: space-between; margin-top: 8px; font-family: 'Space Mono', monospace; font-size: 9px; color: var(--muted); }
+
+/* Toggle */
+.tog-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tog { position: relative; }
+.tog input { position: absolute; opacity: 0; width: 0; height: 0; }
+.tog-inner { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 12px; border: 1.5px solid var(--border); background: var(--bg3); cursor: pointer; transition: all 0.2s; user-select: none; }
+.tog-inner:hover { border-color: rgba(167,139,250,0.25); background: rgba(167,139,250,0.05); }
+.tog input:checked + .tog-inner { border-color: rgba(167,139,250,0.5); background: rgba(167,139,250,0.1); box-shadow: 0 0 0 1px rgba(167,139,250,0.1); }
+.tog-emoji { font-size: 20px; }
+.tog-lbl { font-size: 13px; font-weight: 600; color: var(--sub); transition: color 0.2s; }
+.tog input:checked + .tog-inner .tog-lbl { color: var(--violet); }
+
+/* Submit */
+.submit-wrap { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+.btn-submit { width: 100%; height: 52px; border: none; border-radius: 12px; cursor: pointer; background: linear-gradient(135deg, #4c1d95, var(--accent)); font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 800; color: #0d0d0d; display: flex; align-items: center; justify-content: center; gap: 10px; transition: transform 0.2s, box-shadow 0.2s; }
+.btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(167,139,250,0.25); }
+.btn-submit:active { transform: scale(0.98); }
+.btn-submit:disabled { opacity: 0.6; transform: none; cursor: not-allowed; }
+.submit-note { font-size: 10px; font-family: 'Space Mono', monospace; color: var(--muted); text-align: center; }
+
+/* ── HASIL ── */
+.hasil-section { border-top: 1px solid var(--border); padding: 64px 40px 80px; max-width: 1200px; margin: 0 auto; }
+
+.result-header { display: flex; align-items: flex-start; gap: 24px; padding: 32px; border-radius: 20px; border: 1px solid var(--border); margin-bottom: 24px; position: relative; overflow: hidden; }
+.result-header::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; border-radius: 4px 0 0 4px; }
+.rh-intro { background: rgba(167,139,250,0.05); border-color: rgba(167,139,250,0.2); } .rh-intro::before { background: var(--violet); }
+.rh-extro { background: rgba(200,240,60,0.04);  border-color: rgba(200,240,60,0.15);  } .rh-extro::before { background: var(--accent); }
+
+.rh-icon { font-size: 52px; flex-shrink: 0; line-height: 1; }
+.rh-body { flex: 1; }
+.rh-badge { font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+.rh-intro .rh-badge { color: var(--violet); }
+.rh-extro .rh-badge { color: var(--accent); }
+.rh-title { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -1px; line-height: 1.05; margin-bottom: 10px; }
+.rh-intro .rh-title { color: var(--violet); }
+.rh-extro .rh-title { color: var(--accent); }
+.rh-detail { font-size: 14px; color: var(--sub); line-height: 1.8; max-width: 580px; }
+
+/* Traits */
+.block-label { font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; display: flex; align-items: center; gap: 12px; }
+.block-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.traits-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 24px; }
+.trait-item { display: flex; align-items: flex-start; gap: 10px; padding: 13px 16px; border-radius: 12px; background: var(--bg2); border: 1px solid var(--border); font-size: 13px; color: var(--sub); line-height: 1.6; transition: border-color 0.2s; opacity: 0; transform: translateY(8px); animation: cardIn 0.4s ease both; }
+.trait-item:nth-child(1){animation-delay:0.1s} .trait-item:nth-child(2){animation-delay:0.16s} .trait-item:nth-child(3){animation-delay:0.22s} .trait-item:nth-child(4){animation-delay:0.28s} .trait-item:nth-child(5){animation-delay:0.34s;grid-column:1/-1}
+.trait-item:hover { border-color: #333; }
+.trait-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; margin-top: 6px; }
+.rh-intro .trait-dot, .ti-intro .trait-dot { background: var(--violet); }
+.rh-extro .trait-dot, .ti-extro .trait-dot { background: var(--accent); }
+
+/* Tips */
+.tips-card { display: flex; align-items: flex-start; gap: 16px; padding: 20px 24px; border-radius: 14px; border: 1px solid rgba(16,185,129,0.15); background: rgba(16,185,129,0.04); margin-bottom: 16px; }
+.tips-icon { font-size: 20px; flex-shrink: 0; }
+.tips-tag { font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--emerald); margin-bottom: 6px; }
+.tips-text { font-size: 13px; color: var(--sub); line-height: 1.8; }
+.retake-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 14px; border-radius: 12px; border: 1px solid var(--border); color: var(--muted); font-size: 11px; font-family: 'Space Mono', monospace; letter-spacing: 0.5px; text-decoration: none; cursor: pointer; background: transparent; transition: all 0.2s; }
+.retake-btn:hover { border-color: #444; color: var(--text); background: var(--bg2); }
+
+/* FOOTER */
+footer { border-top: 1px solid var(--border); padding: 24px 40px; display: flex; align-items: center; justify-content: space-between; }
+.foot-l { font-family: 'Space Mono', monospace; font-size: 11px; color: var(--muted); }
+.foot-r { display: flex; gap: 20px; }
+.foot-r a { font-family: 'Space Mono', monospace; font-size: 11px; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+.foot-r a:hover { color: var(--text); }
+
+/* MOBILE */
+@media (max-width: 860px) {
+  .nav, footer { padding: 16px 20px; }
+  .page-header { grid-template-columns: 1fr; padding: 40px 20px 36px; gap: 24px; }
+  .main { grid-template-columns: 1fr; padding: 36px 20px 60px; }
+  .sidebar { position: static; }
+  .hasil-section { padding: 48px 20px 60px; }
+  .traits-grid { grid-template-columns: 1fr; }
+  .trait-item:nth-child(5) { grid-column: auto; }
+  footer { flex-direction: column; gap: 10px; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a href="/" class="nav-logo">Neuro<span>H</span></a>
+  <a href="/" class="back-btn">← Kembali</a>
+</header>
+
+<!-- PAGE HEADER -->
+<div style="border-bottom: 1px solid var(--border);">
+  <div class="page-header">
+    <div class="ph-left">
+      <div class="ph-eyebrow">02 · Tes Kepribadian</div>
+      <h1 class="ph-title">Kamu tipe<br>yang mana?</h1>
+    </div>
+    <div class="ph-right">
+      <p class="ph-desc">Jawab 7 pertanyaan tentang kebiasaan harianmu untuk mengetahui apakah kamu seorang Introvert atau Ekstrovert.</p>
+      <div class="type-pills">
+        <span class="tpill tp-i"><span class="tpill-dot"></span>Introvert</span>
+        <span class="tpill tp-e"><span class="tpill-dot"></span>Ekstrovert</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+
+    <div class="prog-wrap">
+      <div class="prog-ring">
+        <svg width="96" height="96" viewBox="0 0 96 96">
+          <defs>
+            <linearGradient id="pg" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#a78bfa"/>
+              <stop offset="100%" stop-color="#c8f03c"/>
+            </linearGradient>
+          </defs>
+          <circle class="pr-bg" cx="48" cy="48" r="44"/>
+          <circle class="pr-arc" id="pr-arc" cx="48" cy="48" r="44"/>
+        </svg>
+        <div class="pr-center">
+          <span class="pr-num" id="pr-num">0</span>
+          <span class="pr-of">/ 7</span>
+        </div>
+      </div>
+      <span class="prog-label">Pertanyaan dijawab</span>
+    </div>
+
+    <div class="sidebar-card">
+      <div class="sc-label">Tipe Kepribadian</div>
+      <div class="type-card tc-intro">
+        <span class="tc-icon">🪷</span>
+        <div><div class="tc-name">INTROVERT</div><div class="tc-note">Energi dari waktu sendiri & ketenangan</div></div>
+      </div>
+      <div class="type-card tc-extro">
+        <span class="tc-icon">⚡</span>
+        <div><div class="tc-name">EKSTROVERT</div><div class="tc-note">Energi dari interaksi sosial & keramaian</div></div>
+      </div>
+    </div>
+
+    <div class="honest-card">
+      <div class="hc-tag">Tips</div>
+      <p class="hc-text">Jawab sesuai kebiasaan nyata, bukan yang kamu inginkan. Hasilnya lebih akurat.</p>
+    </div>
+
+  </div>
+
+  <!-- FORM -->
+  <div>
+    <form action="/predict_personality" method="POST" id="pform">
+      <div class="form-stack">
+
+        <div class="qc" data-qi="1">
+          <div class="qc-head"><div class="qc-num">01</div><div class="qc-meta"><div class="qc-cat">Waktu Pribadi</div><div class="qc-label">Berapa jam per hari kamu habiskan sendirian?</div></div></div>
+          <div class="qc-body">
+            <div class="sl-row"><div class="sl-val" id="v1">0</div><input type="range" name="time_alone" id="r1" min="0" max="11" value="0" step="1"></div>
+            <div class="sl-labels"><span>0 jam</span><span>6 jam</span><span>11 jam</span></div>
+          </div>
+        </div>
+
+        <div class="qc" data-qi="2" data-radio="1">
+          <div class="qc-head"><div class="qc-num">02</div><div class="qc-meta"><div class="qc-cat">Keberanian Publik</div><div class="qc-label">Apakah kamu takut tampil di depan umum?</div></div></div>
+          <div class="qc-body">
+            <div class="tog-row">
+              <label class="tog"><input type="radio" name="stage_fear" value="Ya" required><div class="tog-inner"><span class="tog-emoji">😰</span><span class="tog-lbl">Ya, takut</span></div></label>
+              <label class="tog"><input type="radio" name="stage_fear" value="Tidak"><div class="tog-inner"><span class="tog-emoji">😎</span><span class="tog-lbl">Tidak, santai</span></div></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="qc" data-qi="3">
+          <div class="qc-head"><div class="qc-num">03</div><div class="qc-meta"><div class="qc-cat">Kehidupan Sosial</div><div class="qc-label">Berapa kali per bulan kamu menghadiri acara sosial?</div></div></div>
+          <div class="qc-body">
+            <div class="sl-row"><div class="sl-val" id="v3">0</div><input type="range" name="social_event_attendance" id="r3" min="0" max="10" value="0" step="1"></div>
+            <div class="sl-labels"><span>0x</span><span>5x</span><span>10x</span></div>
+          </div>
+        </div>
+
+        <div class="qc" data-qi="4">
+          <div class="qc-head"><div class="qc-num">04</div><div class="qc-meta"><div class="qc-cat">Mobilitas</div><div class="qc-label">Berapa kali per minggu kamu keluar rumah?</div></div></div>
+          <div class="qc-body">
+            <div class="sl-row"><div class="sl-val" id="v4">0</div><input type="range" name="going_outside" id="r4" min="0" max="7" value="0" step="1"></div>
+            <div class="sl-labels"><span>Tidak pernah</span><span>3–4x</span><span>Tiap hari</span></div>
+          </div>
+        </div>
+
+        <div class="qc" data-qi="5" data-radio="1">
+          <div class="qc-head"><div class="qc-num">05</div><div class="qc-meta"><div class="qc-cat">Energi Sosial</div><div class="qc-label">Apakah kamu merasa lelah setelah bersosialisasi?</div></div></div>
+          <div class="qc-body">
+            <div class="tog-row">
+              <label class="tog"><input type="radio" name="drained_after_socializing" value="Ya" required><div class="tog-inner"><span class="tog-emoji">😩</span><span class="tog-lbl">Ya, capek</span></div></label>
+              <label class="tog"><input type="radio" name="drained_after_socializing" value="Tidak"><div class="tog-inner"><span class="tog-emoji">😄</span><span class="tog-lbl">Tidak, makin semangat</span></div></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="qc" data-qi="6">
+          <div class="qc-head"><div class="qc-num">06</div><div class="qc-meta"><div class="qc-cat">Lingkaran Sosial</div><div class="qc-label">Berapa banyak teman dekat yang kamu punya?</div></div></div>
+          <div class="qc-body">
+            <div class="sl-row"><div class="sl-val" id="v6">0</div><input type="range" name="friends_circle_size" id="r6" min="0" max="15" value="0" step="1"></div>
+            <div class="sl-labels"><span>0</span><span>7–8</span><span>15+</span></div>
+          </div>
+        </div>
+
+        <div class="qc" data-qi="7">
+          <div class="qc-head"><div class="qc-num">07</div><div class="qc-meta"><div class="qc-cat">Digital Presence</div><div class="qc-label">Berapa kali per minggu kamu posting di media sosial?</div></div></div>
+          <div class="qc-body">
+            <div class="sl-row"><div class="sl-val" id="v7">0</div><input type="range" name="post_frequency" id="r7" min="0" max="10" value="0" step="1"></div>
+            <div class="sl-labels"><span>Tidak pernah</span><span>5x</span><span>10x</span></div>
+          </div>
+        </div>
+
+        <div class="submit-wrap">
+          <button type="submit" class="btn-submit" id="btn-sub">
+            <span id="btn-ico">🔮</span>
+            <span id="btn-txt">Prediksi Kepribadianku</span>
+          </button>
+          <div class="submit-note">Model KNN · Tidak menyimpan data</div>
+        </div>
+
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- HASIL -->
+{% if personality_label %}
+{% set rh = 'rh-intro' if personality_tipe == 'introvert' else 'rh-extro' %}
+{% set ti = 'ti-intro' if personality_tipe == 'introvert' else 'ti-extro' %}
+<div class="hasil-section" id="hasil-section">
+
+  <div class="result-header {{ rh }}">
+    <div class="rh-icon">{% if personality_tipe == 'introvert' %}🪷{% elif personality_tipe == 'ekstrovert' %}⚡{% else %}🧠{% endif %}</div>
+    <div class="rh-body">
+      <div class="rh-badge">{{ personality_badge }}</div>
+      <div class="rh-title">{{ personality_label }}</div>
+      <p class="rh-detail">{{ personality_detail }}</p>
+    </div>
+  </div>
+
+  {% if personality_ciri %}
+  <div class="block-label">Ciri-Ciri Kamu</div>
+  <div class="traits-grid {{ rh }}">
+    {% for ciri in personality_ciri %}
+    <div class="trait-item {{ ti }}">
+      <span class="trait-dot"></span>{{ ciri }}
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if personality_tips %}
+  <div class="tips-card">
+    <span class="tips-icon">💡</span>
+    <div>
+      <div class="tips-tag">Tips untuk Kamu</div>
+      <p class="tips-text">{{ personality_tips }}</p>
+    </div>
+  </div>
+  {% endif %}
+
+  <a href="/personality" class="retake-btn">↺ &nbsp;Ulangi Tes</a>
+</div>
+{% endif %}
+
+<footer>
+  <span class="foot-l">© 2024 NeuroHealth · Panduan umum saja</span>
+  <div class="foot-r">
+    <a href="/">Home</a>
+    <a href="/gizi">Analisis Gizi</a>
+  </div>
+</footer>
+
+<script>
+// Sliders
+[{r:'r1',v:'v1'},{r:'r3',v:'v3'},{r:'r4',v:'v4'},{r:'r6',v:'v6'},{r:'r7',v:'v7'}].forEach(s => {
+  const r = document.getElementById(s.r), v = document.getElementById(s.v);
+  if (!r || !v) return;
+  r.addEventListener('input', () => {
+    v.textContent = r.value;
+    v.classList.add('pop');
+    setTimeout(() => v.classList.remove('pop'), 180);
+    updateProg();
+  });
+});
+
+// Progress ring — circumference = 2π×44 ≈ 276.5
+const answered = new Set([1,3,4,6,7]);
+document.querySelectorAll('input[type=radio]').forEach(r => {
+  r.addEventListener('change', () => {
+    const qc = r.closest('[data-qi]');
+    if (qc) answered.add(parseInt(qc.dataset.qi));
+    updateProg();
+  });
+});
+function updateProg() {
+  const n = answered.size;
+  document.getElementById('pr-num').textContent = n;
+  document.getElementById('pr-arc').style.strokeDashoffset = 276 - (276 * n / 7);
+}
+updateProg();
+
+// Submit
+document.getElementById('pform').addEventListener('submit', function() {
+  const b = document.getElementById('btn-sub');
+  b.disabled = true;
+  document.getElementById('btn-ico').textContent = '⏳';
+  document.getElementById('btn-txt').textContent = 'Menganalisis...';
+});
+
+// Scroll to result
+const h = document.getElementById('hasil-section');
+if (h) setTimeout(() => h.scrollIntoView({ behavior: 'smooth', block: 'start' }), 300);
+</script>
+</body>
+</html>

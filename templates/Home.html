@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeuroHealth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@400;500;600&family=Space+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:       #0d0d0d;
+  --bg2:      #141414;
+  --bg3:      #1a1a1a;
+  --border:   #242424;
+  --muted:    #555;
+  --sub:      #888;
+  --text:     #e8e4dc;
+  --accent:   #c8f03c;
+  --violet:   #a78bfa;
+  --radius:   16px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── NAV ── */
+.nav {
+  position: sticky; top: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 40px;
+  background: rgba(13,13,13,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800; font-size: 16px;
+  letter-spacing: 1px; text-transform: uppercase;
+  color: var(--text); text-decoration: none;
+}
+.nav-logo span { color: var(--accent); }
+.nav-badge {
+  display: flex; align-items: center; gap: 7px;
+  padding: 6px 14px; border-radius: 100px;
+  border: 1px solid var(--border);
+  font-family: 'Space Mono', monospace;
+  font-size: 11px; color: var(--sub);
+  letter-spacing: 0.5px;
+}
+.nav-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--accent);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+/* ── HERO ── */
+.hero {
+  padding: 80px 40px 72px;
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 60px;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.hero-left {}
+
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: 'Space Mono', monospace;
+  font-size: 11px; color: var(--accent);
+  letter-spacing: 2px; text-transform: uppercase;
+  margin-bottom: 28px;
+}
+.hero-tag-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+
+.hero-h1 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.8rem, 5vw, 4.8rem);
+  line-height: 1.05;
+  letter-spacing: -1.5px;
+  margin-bottom: 20px;
+  color: var(--text);
+}
+.hero-h1 .line-accent {
+  color: var(--accent);
+  display: block;
+}
+
+.hero-desc {
+  font-size: 15px;
+  color: var(--sub);
+  line-height: 1.8;
+  max-width: 460px;
+  margin-bottom: 36px;
+}
+
+.hero-actions {
+  display: flex; align-items: center; gap: 12px;
+  flex-wrap: wrap;
+}
+.btn-fill {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--accent); color: #0d0d0d;
+  font-family: 'Syne', sans-serif; font-weight: 700;
+  font-size: 13px; letter-spacing: 0.3px;
+  padding: 13px 24px; border-radius: 100px;
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn-fill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(200,240,60,0.25);
+}
+.btn-outline {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: var(--sub);
+  font-family: 'Space Mono', monospace; font-size: 12px;
+  letter-spacing: 0.5px;
+  padding: 13px 20px; border-radius: 100px;
+  border: 1px solid var(--border);
+  text-decoration: none;
+  transition: border-color 0.2s, color 0.2s;
+}
+.btn-outline:hover { border-color: #444; color: var(--text); }
+
+/* Hero right — module preview cards */
+.hero-right {
+  display: flex; flex-direction: column; gap: 12px;
+}
+
+.mcard {
+  display: block; text-decoration: none;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+  position: relative; overflow: hidden;
+}
+.mcard::after {
+  content: '';
+  position: absolute; top: 0; left: 0;
+  width: 3px; height: 100%; border-radius: 3px 0 0 3px;
+  transition: opacity 0.25s;
+  opacity: 0;
+}
+.mcard-gizi::after  { background: var(--accent); }
+.mcard-pers::after  { background: var(--violet); }
+
+.mcard:hover { transform: translateX(4px); border-color: #333; }
+.mcard-gizi:hover { box-shadow: -4px 0 0 0 var(--accent); border-color: rgba(200,240,60,0.2); }
+.mcard-pers:hover { box-shadow: -4px 0 0 0 var(--violet); border-color: rgba(167,139,250,0.2); }
+.mcard:hover::after { opacity: 1; }
+
+.mcard-top {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.mcard-icon-wrap {
+  display: flex; align-items: center; gap: 10px;
+}
+.mcard-icon {
+  width: 36px; height: 36px; border-radius: 10px;
+  background: var(--bg3); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+}
+.mcard-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px; letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.mcard-gizi .mcard-label  { color: var(--accent); }
+.mcard-pers .mcard-label  { color: var(--violet); }
+.mcard-arrow {
+  width: 28px; height: 28px; border-radius: 50%;
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; color: var(--muted);
+  transition: all 0.2s;
+}
+.mcard:hover .mcard-arrow {
+  transform: rotate(-45deg); color: var(--text); border-color: #444;
+}
+
+.mcard-title {
+  font-family: 'Syne', sans-serif; font-weight: 700;
+  font-size: 17px; letter-spacing: -0.3px;
+  color: var(--text); margin-bottom: 6px;
+}
+.mcard-desc {
+  font-size: 12px; color: var(--sub); line-height: 1.6;
+  margin-bottom: 14px;
+}
+.mcard-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip {
+  font-size: 10px; font-family: 'Space Mono', monospace;
+  padding: 3px 9px; border-radius: 6px;
+  background: var(--bg3); border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+/* ── MARQUEE ── */
+.marquee {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 0;
+  overflow: hidden;
+  background: var(--bg2);
+}
+.marquee-track {
+  display: flex; gap: 0;
+  white-space: nowrap;
+  animation: marquee 28s linear infinite;
+}
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+.marquee-item {
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 0 36px;
+  font-family: 'Space Mono', monospace; font-size: 11px;
+  letter-spacing: 1px; text-transform: uppercase; color: var(--muted);
+  flex-shrink: 0;
+}
+.marquee-item.hi { color: var(--sub); }
+.mdot { width: 4px; height: 4px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+
+/* ── STATS BAR ── */
+.stats-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-bottom: 1px solid var(--border);
+}
+.stat-cell {
+  padding: 32px 40px;
+  border-right: 1px solid var(--border);
+  transition: background 0.2s;
+}
+.stat-cell:last-child { border-right: none; }
+.stat-cell:hover { background: var(--bg2); }
+.stat-val {
+  font-family: 'Syne', sans-serif; font-weight: 800;
+  font-size: 2rem; letter-spacing: -1px;
+  display: block; margin-bottom: 4px;
+}
+.stat-cell:nth-child(1) .stat-val { color: var(--accent); }
+.stat-cell:nth-child(2) .stat-val { color: var(--violet); }
+.stat-cell:nth-child(3) .stat-val { color: var(--text); }
+.stat-cell:nth-child(4) .stat-val { color: var(--text); }
+.stat-lbl {
+  font-family: 'Space Mono', monospace; font-size: 10px;
+  color: var(--muted); letter-spacing: 1px; text-transform: uppercase;
+}
+
+/* ── BOTTOM CTA ── */
+.bottom-cta {
+  padding: 80px 40px;
+  max-width: 1200px; margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center; gap: 40px;
+}
+.cta-title {
+  font-family: 'Syne', sans-serif; font-weight: 800;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  letter-spacing: -1px; line-height: 1.1;
+}
+.cta-title span { color: var(--accent); }
+.cta-sub {
+  font-size: 14px; color: var(--sub);
+  margin-top: 10px; line-height: 1.7;
+  max-width: 480px;
+}
+.cta-btns { display: flex; gap: 10px; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; }
+
+/* ── FOOTER ── */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 24px 40px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.foot-l { font-family: 'Space Mono', monospace; font-size: 11px; color: var(--muted); letter-spacing: 0.5px; }
+.foot-r { display: flex; gap: 20px; }
+.foot-r a { font-family: 'Space Mono', monospace; font-size: 11px; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+.foot-r a:hover { color: var(--text); }
+
+/* ── SCROLL REVEAL ── */
+.sr {
+  opacity: 0; transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.16,1,0.3,1);
+}
+.sr.in { opacity: 1; transform: translateY(0); }
+
+/* ── MOBILE ── */
+@media (max-width: 860px) {
+  .nav { padding: 16px 20px; }
+  .hero { grid-template-columns: 1fr; padding: 56px 20px 52px; gap: 40px; }
+  .stats-bar { grid-template-columns: 1fr 1fr; }
+  .stat-cell:nth-child(2) { border-right: none; }
+  .stat-cell:nth-child(3) { border-right: 1px solid var(--border); }
+  .bottom-cta { grid-template-columns: 1fr; padding: 56px 20px; }
+  .cta-btns { justify-content: flex-start; }
+  footer { padding: 20px; flex-direction: column; gap: 12px; text-align: center; }
+}
+
+/* ── LOAD ANIMATIONS ── */
+.nav       { animation: navIn  0.5s 0.05s ease both; }
+.hero-tag  { animation: fadeUp 0.5s 0.15s ease both; }
+.hero-h1   { animation: fadeUp 0.6s 0.25s ease both; }
+.hero-desc { animation: fadeUp 0.6s 0.35s ease both; }
+.hero-actions { animation: fadeUp 0.6s 0.42s ease both; }
+.hero-right   { animation: fadeUp 0.7s 0.38s ease both; }
+
+@keyframes navIn  { from{opacity:0;transform:translateY(-10px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fadeUp { from{opacity:0;transform:translateY(18px)}  to{opacity:1;transform:translateY(0)} }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <a href="/" class="nav-logo">Neuro<span>H</span></a>
+  <div class="nav-badge">
+    <div class="nav-dot"></div>
+    KNN · 2 Model Aktif
+  </div>
+</header>
+
+<!-- HERO -->
+<section>
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-tag">
+        <span class="hero-tag-dot"></span>
+        Platform Analisis Kesehatan
+      </div>
+      <h1 class="hero-h1">
+        Analisis Kesehatan
+        <span class="line-accent">Berbasis AI</span>
+      </h1>
+      <p class="hero-desc">
+        Deteksi status gizi balita dan kenali kepribadianmu menggunakan model Machine Learning berbasis standar WHO dan Kemenkes RI.
+      </p>
+      <div class="hero-actions">
+        <a href="/gizi" class="btn-fill">Mulai Analisis Gizi ↗</a>
+        <a href="/personality" class="btn-outline">Tes Kepribadian →</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <a href="/gizi" class="mcard mcard-gizi">
+        <div class="mcard-top">
+          <div class="mcard-icon-wrap">
+            <div class="mcard-icon">📏</div>
+            <span class="mcard-label">Gizi · Stunting</span>
+          </div>
+          <div class="mcard-arrow">→</div>
+        </div>
+        <div class="mcard-title">Analisis Gizi Balita</div>
+        <p class="mcard-desc">Deteksi risiko stunting berdasarkan umur, jenis kelamin, dan tinggi badan si Kecil.</p>
+        <div class="mcard-chips">
+          <span class="chip">0–36 bulan</span>
+          <span class="chip">WHO std</span>
+          <span class="chip">KNN</span>
+        </div>
+      </a>
+
+      <a href="/personality" class="mcard mcard-pers">
+        <div class="mcard-top">
+          <div class="mcard-icon-wrap">
+            <div class="mcard-icon">🧠</div>
+            <span class="mcard-label">Kepribadian</span>
+          </div>
+          <div class="mcard-arrow">→</div>
+        </div>
+        <div class="mcard-title">Tes Kepribadian</div>
+        <p class="mcard-desc">Temukan tipe kepribadianmu — Introvert atau Ekstrovert — dari 7 pertanyaan singkat.</p>
+        <div class="mcard-chips">
+          <span class="chip">7 pertanyaan</span>
+          <span class="chip">I / E type</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="marquee-item"><span class="mdot"></span>K-Nearest Neighbor</span>
+    <span class="marquee-item hi"><span class="mdot"></span>Deteksi Stunting</span>
+    <span class="marquee-item"><span class="mdot"></span>Introvert · Ekstrovert</span>
+    <span class="marquee-item hi"><span class="mdot"></span>Standar WHO</span>
+    <span class="marquee-item"><span class="mdot"></span>Kemenkes RI</span>
+    <span class="marquee-item hi"><span class="mdot"></span>Machine Learning</span>
+    <span class="marquee-item"><span class="mdot"></span>Analisis Gizi Balita</span>
+    <span class="marquee-item hi"><span class="mdot"></span>Tumbuh Kembang</span>
+    <!-- duplicate -->
+    <span class="marquee-item"><span class="mdot"></span>K-Nearest Neighbor</span>
+    <span class="marquee-item hi"><span class="mdot"></span>Deteksi Stunting</span>
+    <span class="marquee-item"><span class="mdot"></span>Introvert · Ekstrovert</span>
+    <span class="marquee-item hi"><span class="mdot"></span>Standar WHO</span>
+    <span class="marquee-item"><span class="mdot"></span>Kemenkes RI</span>
+    <span class="marquee-item hi"><span class="mdot"></span>Machine Learning</span>
+    <span class="marquee-item"><span class="mdot"></span>Analisis Gizi Balita</span>
+    <span class="marquee-item hi"><span class="mdot"></span>Tumbuh Kembang</span>
+  </div>
+</div>
+
+<!-- STATS BAR -->
+<div class="stats-bar sr">
+  <div class="stat-cell">
+    <span class="stat-val">KNN</span>
+    <span class="stat-lbl">Algoritma ML</span>
+  </div>
+  <div class="stat-cell">
+    <span class="stat-val">2</span>
+    <span class="stat-lbl">Model Aktif</span>
+  </div>
+  <div class="stat-cell">
+    <span class="stat-val">WHO</span>
+    <span class="stat-lbl">Standar Acuan</span>
+  </div>
+  <div class="stat-cell">
+    <span class="stat-val">100%</span>
+    <span class="stat-lbl">Gratis</span>
+  </div>
+</div>
+
+<!-- BOTTOM CTA -->
+<div class="bottom-cta sr">
+  <div>
+    <h2 class="cta-title">Siap mulai?<br><span>Cek sekarang.</span></h2>
+    <p class="cta-sub">Tidak perlu akun. Tidak perlu registrasi. Langsung analisis dan dapatkan hasilnya.</p>
+  </div>
+  <div class="cta-btns">
+    <a href="/gizi" class="btn-fill">Analisis Gizi ↗</a>
+    <a href="/personality" class="btn-outline">Tes Kepribadian</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span class="foot-l">© 2024 NeuroHealth · Panduan umum saja</span>
+  <div class="foot-r">
+    <a href="/gizi">Analisis Gizi</a>
+    <a href="/personality">Tes Kepribadian</a>
+  </div>
+</footer>
+
+<script>
+// Scroll reveal
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.sr').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
